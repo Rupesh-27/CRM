@@ -1,0 +1,323 @@
+{
+  "info": {
+    "name": "ABC Technologies CRM API",
+    "_postman_id": "abc-crm-v1-collection",
+    "description": "Comprehensive Postman Collection covering all endpoints of ABC Technologies CRM & Customer Portal",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Employee Login (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@abctech.com\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/employee/login", "host": ["{{baseUrl}}"], "path": ["auth", "employee", "login"] }
+          }
+        },
+        {
+          "name": "Employee Login (Sales Exec)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john.sales@abctech.com\",\n  \"password\": \"sales123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/employee/login", "host": ["{{baseUrl}}"], "path": ["auth", "employee", "login"] }
+          }
+        },
+        {
+          "name": "Customer Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"client@acmecorp.com\",\n  \"password\": \"client123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/customer/login", "host": ["{{baseUrl}}"], "path": ["auth", "customer", "login"] }
+          }
+        },
+        {
+          "name": "Customer Self-Registration",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"David Clark\",\n  \"email\": \"david@clarktech.io\",\n  \"password\": \"secret123\",\n  \"phone\": \"+1-555-0144\",\n  \"companyName\": \"Clark Tech Systems\",\n  \"address\": \"101 Silicon Valley Way\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/customer/register", "host": ["{{baseUrl}}"], "path": ["auth", "customer", "register"] }
+          }
+        },
+        {
+          "name": "Get Current User Identity (/auth/me)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/auth/me", "host": ["{{baseUrl}}"], "path": ["auth", "me"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Dashboards",
+      "item": [
+        {
+          "name": "Admin Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/dashboard/admin", "host": ["{{baseUrl}}"], "path": ["dashboard", "admin"] }
+          }
+        },
+        {
+          "name": "Manager Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/dashboard/manager", "host": ["{{baseUrl}}"], "path": ["dashboard", "manager"] }
+          }
+        },
+        {
+          "name": "Sales Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/dashboard/sales", "host": ["{{baseUrl}}"], "path": ["dashboard", "sales"] }
+          }
+        },
+        {
+          "name": "Customer Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/dashboard/customer", "host": ["{{baseUrl}}"], "path": ["dashboard", "customer"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Customers",
+      "item": [
+        {
+          "name": "Get All Customers",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/customers", "host": ["{{baseUrl}}"], "path": ["customers"] }
+          }
+        },
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Samantha Hayes\",\n  \"email\": \"samantha@hayesbio.com\",\n  \"phone\": \"+1-617-555-8912\",\n  \"companyName\": \"Hayes BioTech\",\n  \"address\": \"450 Kendall St, Cambridge, MA\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/customers", "host": ["{{baseUrl}}"], "path": ["customers"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Leads",
+      "item": [
+        {
+          "name": "Get All Leads",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/leads", "host": ["{{baseUrl}}"], "path": ["leads"] }
+          }
+        },
+        {
+          "name": "Create Lead",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Cloud Native Security Audit\",\n  \"contactName\": \"Samantha Hayes\",\n  \"contactEmail\": \"samantha@hayesbio.com\",\n  \"contactPhone\": \"+1-617-555-8912\",\n  \"source\": \"Referral\",\n  \"serviceRequired\": \"DevSecOps Audit\",\n  \"estimatedValue\": 32000,\n  \"notes\": \"Targeting SOC2 compliance preparation\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/leads", "host": ["{{baseUrl}}"], "path": ["leads"] }
+          }
+        },
+        {
+          "name": "Update Lead Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"INTERESTED\",\n  \"notes\": \"Client reviewed pricing and requested technical workshop.\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/leads/1/status", "host": ["{{baseUrl}}"], "path": ["leads", "1", "status"] }
+          }
+        },
+        {
+          "name": "Convert Lead To Deal",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/leads/1/convert", "host": ["{{baseUrl}}"], "path": ["leads", "1", "convert"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Follow-ups",
+      "item": [
+        {
+          "name": "Get Follow-ups",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/followups", "host": ["{{baseUrl}}"], "path": ["followups"] }
+          }
+        },
+        {
+          "name": "Get Upcoming Follow-ups",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/followups/upcoming", "host": ["{{baseUrl}}"], "path": ["followups", "upcoming"] }
+          }
+        },
+        {
+          "name": "Complete Follow-up",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/followups/1/complete?notes=Call successfully concluded", "host": ["{{baseUrl}}"], "path": ["followups", "1", "complete"], "query": [{ "key": "notes", "value": "Call successfully concluded" }] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Projects",
+      "item": [
+        {
+          "name": "Get Projects",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/projects", "host": ["{{baseUrl}}"], "path": ["projects"] }
+          }
+        },
+        {
+          "name": "Update Project Progress & Milestone",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"progressPercentage\": 80,\n  \"title\": \"Security & Load Testing Phase Complete\",\n  \"description\": \"Penetration testing and performance benchmarking conducted with zero high-severity vulnerabilities.\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/projects/1/progress", "host": ["{{baseUrl}}"], "path": ["projects", "1", "progress"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Customer Portal Endpoints",
+      "item": [
+        {
+          "name": "Get Customer Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/customer/profile", "host": ["{{baseUrl}}"], "path": ["customer", "profile"] }
+          }
+        },
+        {
+          "name": "Customer Submit Enquiry",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Expansion Phase: AI Search Feature\",\n  \"serviceRequired\": \"AI & Machine Learning Microservice\",\n  \"estimatedValue\": 18000,\n  \"notes\": \"Add semantic search to our customer knowledgebase\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/customer/enquiries", "host": ["{{baseUrl}}"], "path": ["customer", "enquiries"] }
+          }
+        },
+        {
+          "name": "Customer Get Projects",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/customer/projects", "host": ["{{baseUrl}}"], "path": ["customer", "projects"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Analytics & Reports",
+      "item": [
+        {
+          "name": "Sales Report",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/reports/sales", "host": ["{{baseUrl}}"], "path": ["reports", "sales"] }
+          }
+        },
+        {
+          "name": "Leads Report",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/reports/leads", "host": ["{{baseUrl}}"], "path": ["reports", "leads"] }
+          }
+        },
+        {
+          "name": "Customers Report",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/reports/customers", "host": ["{{baseUrl}}"], "path": ["reports", "customers"] }
+          }
+        }
+      ]
+    }
+  ]
+}
