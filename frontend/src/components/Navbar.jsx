@@ -1,11 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useTutorial } from '../context/TutorialContext';
 import { ChangePasswordModal } from './ChangePasswordModal';
-import { LogOut, Menu, X, Mail, Shield, LayoutDashboard, ChevronDown, KeyRound } from 'lucide-react';
+import { LogOut, Menu, X, Mail, Shield, LayoutDashboard, ChevronDown, KeyRound, PlayCircle } from 'lucide-react';
 
 export const Navbar = ({ onToggleSidebar, isSidebarOpen }) => {
   const { user, logout } = useAuth();
+  const { openTutorial } = useTutorial();
   const [profileOpen, setProfileOpen] = useState(false);
   const [changePwdOpen, setChangePwdOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -68,6 +70,17 @@ export const Navbar = ({ onToggleSidebar, isSidebarOpen }) => {
       </div>
 
       <div className="flex items-center gap-2 sm:gap-4 flex-shrink-0">
+        {/* Quick Tutorial Trigger */}
+        <button
+          type="button"
+          onClick={() => openTutorial('employee')}
+          title="Watch App Tutorial"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-semibold transition"
+        >
+          <PlayCircle className="w-4 h-4 text-sky-600" />
+          <span className="hidden sm:inline">Tutorial</span>
+        </button>
+
         {/* Clickable Profile Trigger & Dropdown */}
         <div className="relative" ref={dropdownRef}>
           <button
@@ -124,6 +137,18 @@ export const Navbar = ({ onToggleSidebar, isSidebarOpen }) => {
                   <LayoutDashboard className="w-4 h-4 text-slate-400" />
                   <span>Dashboard</span>
                 </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setProfileOpen(false);
+                    openTutorial('employee');
+                  }}
+                  role="menuitem"
+                  className="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-sky-700 hover:bg-sky-50 transition text-left"
+                >
+                  <PlayCircle className="w-4 h-4 text-sky-600" />
+                  <span>App Tutorial</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => {

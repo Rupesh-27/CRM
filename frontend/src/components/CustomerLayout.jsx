@@ -1,10 +1,12 @@
 import React from 'react';
 import { Outlet, NavLink } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Building2, LogOut, LayoutDashboard, User, MessageSquare, FolderGit2 } from 'lucide-react';
+import { useTutorial } from '../context/TutorialContext';
+import { LogOut, LayoutDashboard, User, MessageSquare, FolderGit2, PlayCircle } from 'lucide-react';
 
 export const CustomerLayout = () => {
   const { user, logout } = useAuth();
+  const { openTutorial } = useTutorial();
 
   const links = [
     { to: '/customer/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -29,7 +31,16 @@ export const CustomerLayout = () => {
               </span>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 sm:gap-4">
+              <button
+                type="button"
+                onClick={() => openTutorial('customer')}
+                title="Watch Customer Portal Tutorial"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-semibold transition"
+              >
+                <PlayCircle className="w-4 h-4 text-sky-600" />
+                <span className="hidden sm:inline">Tutorial</span>
+              </button>
               <div className="text-right hidden sm:block">
                 <div className="text-sm font-semibold text-slate-800">{user?.fullName}</div>
                 <div className="text-xs text-slate-500">{user?.email}</div>

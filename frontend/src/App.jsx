@@ -1,7 +1,9 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { TutorialProvider } from './context/TutorialContext';
 import { SplashScreen } from './components/SplashScreen';
+import { TutorialOverlay } from './components/tutorial/TutorialOverlay';
 import { ProtectedRoute } from './routes/ProtectedRoute';
 import { InternalLayout } from './components/InternalLayout';
 import { CustomerLayout } from './components/CustomerLayout';
@@ -38,8 +40,10 @@ const RootRedirect = () => {
 export default function App() {
   return (
     <AuthProvider>
-      <SplashScreen />
-      <BrowserRouter>
+      <TutorialProvider>
+        <SplashScreen />
+        <TutorialOverlay />
+        <BrowserRouter>
         <Routes>
           {/* Public Authentication */}
           <Route path="/login" element={<EmployeeLogin />} />
@@ -86,6 +90,7 @@ export default function App() {
           <Route path="*" element={<RootRedirect />} />
         </Routes>
       </BrowserRouter>
+      </TutorialProvider>
     </AuthProvider>
   );
 }

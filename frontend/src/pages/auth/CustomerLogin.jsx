@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { useTutorial } from '../../context/TutorialContext';
 import { Modal } from '../../components/Modal';
-import { Lock, Mail, AlertCircle, ArrowRight, Eye, EyeOff, HelpCircle } from 'lucide-react';
+import { Lock, Mail, AlertCircle, ArrowRight, Eye, EyeOff, HelpCircle, PlayCircle } from 'lucide-react';
 
 const REMEMBERED_CUST_EMAIL_KEY = 'rememberedCustomerEmail';
 
@@ -16,6 +17,7 @@ export const CustomerLogin = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const { loginCustomer } = useAuth();
+  const { openTutorial } = useTutorial();
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -138,14 +140,26 @@ export const CustomerLogin = () => {
           </form>
         </div>
 
-        {/* Links */}
-        <div className="mt-6 flex items-center justify-between text-sm">
-          <Link to="/customer/register" className="font-medium text-indigo-600 hover:text-indigo-500">
-            Register new account &rarr;
-          </Link>
-          <Link to="/login" className="font-medium text-slate-500 hover:text-slate-700">
-            Employee Login &rarr;
-          </Link>
+        {/* Tutorial & Links */}
+        <div className="mt-6 space-y-3">
+          <div className="text-center">
+            <button
+              type="button"
+              onClick={() => openTutorial('customer')}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-sky-200 text-sky-700 hover:bg-sky-50 text-xs sm:text-sm font-semibold shadow-sm transition"
+            >
+              <PlayCircle className="w-4 h-4 text-sky-600" />
+              <span>Watch Customer Portal Tutorial</span>
+            </button>
+          </div>
+          <div className="flex items-center justify-between text-sm">
+            <Link to="/customer/register" className="font-medium text-indigo-600 hover:text-indigo-500">
+              Register new account &rarr;
+            </Link>
+            <Link to="/login" className="font-medium text-slate-500 hover:text-slate-700">
+              Employee Login &rarr;
+            </Link>
+          </div>
         </div>
       </div>
 
