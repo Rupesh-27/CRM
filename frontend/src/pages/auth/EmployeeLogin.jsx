@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { useTutorial } from '../../context/TutorialContext';
 import { Modal } from '../../components/Modal';
-import { Lock, Mail, AlertCircle, ArrowRight, Eye, EyeOff, HelpCircle, PlayCircle } from 'lucide-react';
+import { Lock, Mail, AlertCircle, ArrowRight, Eye, EyeOff, HelpCircle } from 'lucide-react';
 
 const REMEMBERED_EMAIL_KEY = 'rememberedEmployeeEmail';
 
@@ -17,7 +16,6 @@ export const EmployeeLogin = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const { loginEmployee } = useAuth();
-  const { openTutorial } = useTutorial();
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -150,16 +148,8 @@ export const EmployeeLogin = () => {
           </form>
         </div>
 
-        {/* Customer Portal & Tutorial Links */}
-        <div className="mt-6 flex flex-col items-center gap-3 text-center">
-          <button
-            type="button"
-            onClick={() => openTutorial('employee')}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-sky-200 text-sky-700 hover:bg-sky-50 text-xs sm:text-sm font-semibold shadow-sm transition"
-          >
-            <PlayCircle className="w-4 h-4 text-sky-600" />
-            <span>Watch Employee CRM Tutorial</span>
-          </button>
+        {/* Customer Portal Link */}
+        <div className="mt-6 text-center">
           <Link
             to="/customer/login"
             className="text-sm font-medium text-sky-600 hover:text-sky-700 transition"
