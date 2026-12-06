@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../api/axios';
 import { StatusBadge } from '../../components/StatusBadge';
+import { TutorialPromptBanner } from '../../components/tutorial/TutorialPromptBanner';
 import { Link } from 'react-router-dom';
 import {
   Building2,
@@ -42,7 +43,10 @@ export const CustomerDashboardPage = () => {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
+      {/* Tutorial Callout Banner */}
+      <TutorialPromptBanner type="customer" />
+
       {/* Welcome Banner */}
       <div className="bg-gradient-to-r from-indigo-800 to-indigo-600 rounded-2xl p-6 sm:p-8 text-white shadow-xl shadow-indigo-600/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
