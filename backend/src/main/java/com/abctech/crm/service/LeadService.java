@@ -209,7 +209,7 @@ public class LeadService {
         if (customer == null) {
             customer = new Customer(
                     lead.getContactName() != null ? lead.getContactName() : lead.getTitle(),
-                    lead.getContactEmail() != null ? lead.getContactEmail().trim().toLowerCase() : "customer_" + System.currentTimeMillis() + "@abctech.com",
+                    lead.getContactEmail() != null ? lead.getContactEmail().trim().toLowerCase() : "customer_" + System.currentTimeMillis() + "@inzovate.com",
                     lead.getContactPhone(),
                     "ABC Client",
                     "",

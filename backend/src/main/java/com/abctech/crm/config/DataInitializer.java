@@ -11,6 +11,7 @@ import org.springframework.stereotype.Component;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Map;
 
 @Component
 public class DataInitializer implements CommandLineRunner {
@@ -53,7 +54,26 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     public void run(String... args) {
         seedRoles();
+        migrateLegacyDemoEmails();
         seedUsersAndCRMData();
+    }
+
+    private void migrateLegacyDemoEmails() {
+        Map<String, String> emailMigrations = Map.of(
+                "admin@abctech.com", "admin@inzovate.com",
+                "manager@abctech.com", "manager@inzovate.com",
+                "john.sales@abctech.com", "john.sales@inzovate.com",
+                "emily.sales@abctech.com", "emily.sales@inzovate.com"
+        );
+        emailMigrations.forEach((oldEmail, newEmail) ->
+                userRepository.findByEmail(oldEmail).ifPresent(user -> {
+                    if (!userRepository.existsByEmail(newEmail)) {
+                        user.setEmail(newEmail);
+                        userRepository.save(user);
+                        logger.info("Migrated employee login email: {} -> {}", oldEmail, newEmail);
+                    }
+                })
+        );
     }
 
     private void seedRoles() {
@@ -84,7 +104,7 @@ public class DataInitializer implements CommandLineRunner {
         // 1. Employees
         User admin = userRepository.save(new User(
                 "System Administrator",
-                "admin@abctech.com",
+                "admin@inzovate.com",
                 passwordEncoder.encode("admin123"),
                 "+1-800-555-0101",
                 adminRole
@@ -92,7 +112,7 @@ public class DataInitializer implements CommandLineRunner {
 
         User manager = userRepository.save(new User(
                 "Sarah Jenkins",
-                "manager@abctech.com",
+                "manager@inzovate.com",
                 passwordEncoder.encode("manager123"),
                 "+1-800-555-0102",
                 managerRole
@@ -100,7 +120,7 @@ public class DataInitializer implements CommandLineRunner {
 
         User salesExec1 = userRepository.save(new User(
                 "John Doe",
-                "john.sales@abctech.com",
+                "john.sales@inzovate.com",
                 passwordEncoder.encode("sales123"),
                 "+1-800-555-0103",
                 salesRole
@@ -108,7 +128,7 @@ public class DataInitializer implements CommandLineRunner {
 
         User salesExec2 = userRepository.save(new User(
                 "Emily Watson",
-                "emily.sales@abctech.com",
+                "emily.sales@inzovate.com",
                 passwordEncoder.encode("sales123"),
                 "+1-800-555-0104",
                 salesRole
