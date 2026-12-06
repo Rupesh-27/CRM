@@ -30,7 +30,7 @@ export const SplashScreen = () => {
   return (
     <div
       aria-hidden="true"
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-white via-sky-50/70 to-white px-6 transition-opacity duration-400 ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-white bg-gradient-to-br from-white via-sky-50 to-white px-6 transition-opacity duration-300 ${
         fading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
