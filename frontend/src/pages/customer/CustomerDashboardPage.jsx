@@ -152,7 +152,7 @@ export const CustomerDashboardPage = () => {
             </div>
           ))}
           {(!data?.currentProjects || data.currentProjects.length === 0) && (
-            <div className="col-span-2 text-center py-8 text-xs text-slate-400">
+            <div className="col-span-full text-center py-8 text-xs text-slate-400">
               No active projects linked to your account yet.
             </div>
           )}

@@ -75,7 +75,7 @@ export const CustomerProfilePage = () => {
         </p>
       </div>
 
-      <div className="bg-white rounded-2xl border border-slate-200/80 p-8 shadow-sm">
+      <div className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-8 shadow-sm">
         {successMsg && (
           <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs flex items-center gap-2.5">
             <CheckCircle className="w-4 h-4 flex-shrink-0" />

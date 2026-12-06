@@ -189,11 +189,11 @@ export const ProjectsPage = () => {
       {/* Projects Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {loading ? (
-          <div className="col-span-2 py-12 text-center">
+          <div className="col-span-full py-12 text-center">
             <div className="w-6 h-6 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto" />
           </div>
         ) : projects.length === 0 ? (
-          <div className="col-span-2 py-12 text-center text-slate-400 bg-white rounded-2xl border border-slate-200">
+          <div className="col-span-full py-12 text-center text-slate-400 bg-white rounded-2xl border border-slate-200">
             No customer projects active currently.
           </div>
         ) : (
@@ -257,7 +257,7 @@ export const ProjectsPage = () => {
               </div>
 
               {/* Actions */}
-              <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-end gap-2">
+              <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2">
                 {(isAdmin || isManager) && (
                   <button
                     onClick={() => openEditModal(project)}

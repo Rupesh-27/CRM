@@ -136,10 +136,10 @@ export const FollowUpsPage = () => {
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-2 border-b border-slate-200">
+      <div className="flex gap-2 border-b border-slate-200 overflow-x-auto">
         <button
           onClick={() => setTab('ALL')}
-          className={`pb-3 px-4 text-sm font-semibold border-b-2 transition ${
+          className={`pb-3 px-4 text-sm font-semibold border-b-2 whitespace-nowrap flex-shrink-0 transition ${
             tab === 'ALL'
               ? 'border-indigo-600 text-indigo-600'
               : 'border-transparent text-slate-500 hover:text-slate-700'
@@ -149,7 +149,7 @@ export const FollowUpsPage = () => {
         </button>
         <button
           onClick={() => setTab('UPCOMING')}
-          className={`pb-3 px-4 text-sm font-semibold border-b-2 flex items-center gap-1.5 transition ${
+          className={`pb-3 px-4 text-sm font-semibold border-b-2 flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 transition ${
             tab === 'UPCOMING'
               ? 'border-indigo-600 text-indigo-600'
               : 'border-transparent text-slate-500 hover:text-slate-700'
@@ -160,7 +160,7 @@ export const FollowUpsPage = () => {
         </button>
         <button
           onClick={() => setTab('OVERDUE')}
-          className={`pb-3 px-4 text-sm font-semibold border-b-2 flex items-center gap-1.5 transition ${
+          className={`pb-3 px-4 text-sm font-semibold border-b-2 flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 transition ${
             tab === 'OVERDUE'
               ? 'border-indigo-600 text-indigo-600'
               : 'border-transparent text-slate-500 hover:text-slate-700'
