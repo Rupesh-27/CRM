@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTutorial } from '../../context/TutorialContext';
-import { PlayCircle, Sparkles, X } from 'lucide-react';
+import { PlayCircle, X } from 'lucide-react';
 
 const BANNER_COPY = {
   admin: {
@@ -43,14 +43,9 @@ export const TutorialPromptBanner = ({ type = 'admin' }) => {
 
   return (
     <div className="relative bg-gradient-to-r from-sky-50 via-white to-indigo-50 border border-sky-200/90 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
-      <div className="flex items-start sm:items-center gap-3 pr-8 sm:pr-0 min-w-0">
-        <div className="p-2 sm:p-2.5 rounded-xl bg-sky-100 text-sky-600 flex-shrink-0">
-          <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
-        </div>
-        <div className="min-w-0">
-          <div className="text-xs sm:text-sm font-bold text-slate-900">{copy.title}</div>
-          <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">{copy.subtitle}</p>
-        </div>
+      <div className="pr-8 sm:pr-0 min-w-0">
+        <div className="text-xs sm:text-sm font-bold text-slate-900">{copy.title}</div>
+        <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">{copy.subtitle}</p>
       </div>
 
       <div className="flex items-center gap-2 sm:flex-shrink-0">
