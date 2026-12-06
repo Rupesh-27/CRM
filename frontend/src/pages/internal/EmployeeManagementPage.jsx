@@ -1,12 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../api/axios';
-import { UserCog, Plus, Mail, Phone, ShieldCheck, CheckCircle2, XCircle, AlertCircle } from 'lucide-react';
+import { UserCog, Plus, Mail, Phone, ShieldCheck, CheckCircle2, XCircle, AlertCircle, KeyRound } from 'lucide-react';
 import { Modal } from '../../components/Modal';
 
 export const EmployeeManagementPage = () => {
   const [employees, setEmployees] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isResetOpen, setIsResetOpen] = useState(false);
+  const [resetTarget, setResetTarget] = useState(null);
+  const [resetPassword, setResetPassword] = useState('');
+  const [resetError, setResetError] = useState('');
+  const [resetSuccess, setResetSuccess] = useState('');
+  const [resetting, setResetting] = useState(false);
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -57,6 +63,34 @@ export const EmployeeManagementPage = () => {
       setFormError(err.response?.data?.message || 'Failed to create employee');
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const openResetModal = (employee) => {
+    setResetTarget(employee);
+    setResetPassword('');
+    setResetError('');
+    setResetSuccess('');
+    setIsResetOpen(true);
+  };
+
+  const handleResetSubmit = async (e) => {
+    e.preventDefault();
+    setResetError('');
+    setResetSuccess('');
+    if (resetPassword.length < 6) {
+      setResetError('Temporary password must be at least 6 characters.');
+      return;
+    }
+    setResetting(true);
+    try {
+      await api.patch(`/users/${resetTarget.id}/password`, { newPassword: resetPassword });
+      setResetSuccess(`Password updated for ${resetTarget.fullName}.`);
+      setResetPassword('');
+    } catch (err) {
+      setResetError(err.response?.data?.message || 'Failed to reset password');
+    } finally {
+      setResetting(false);
     }
   };
 
@@ -162,18 +196,30 @@ export const EmployeeManagementPage = () => {
                         </span>
                       )}
                     </td>
-                    <td className="px-6 py-4 text-right">
+                    <td className="px-6 py-4 text-right whitespace-nowrap space-x-2">
                       {emp.role !== 'ROLE_ADMIN' && (
-                        <button
-                          onClick={() => handleToggleStatus(emp)}
-                          className={`px-3 py-1 text-xs font-semibold rounded-lg border transition ${
-                            emp.active
-                              ? 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
-                              : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
-                          }`}
-                        >
-                          {emp.active ? 'Deactivate' : 'Activate'}
-                        </button>
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => openResetModal(emp)}
+                            title="Reset Employee Password"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 transition"
+                          >
+                            <KeyRound className="w-3.5 h-3.5" />
+                            <span>Reset Password</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleToggleStatus(emp)}
+                            className={`px-3 py-1 text-xs font-semibold rounded-lg border transition ${
+                              emp.active
+                                ? 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
+                                : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                            }`}
+                          >
+                            {emp.active ? 'Deactivate' : 'Activate'}
+                          </button>
+                        </>
                       )}
                     </td>
                   </tr>
@@ -271,6 +317,62 @@ export const EmployeeManagementPage = () => {
               className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-xs shadow-sm disabled:opacity-50"
             >
               {submitting ? 'Creating...' : 'Create Employee'}
+            </button>
+          </div>
+        </form>
+      </Modal>
+
+      {/* Modal: Admin Reset Employee Password */}
+      <Modal
+        isOpen={isResetOpen}
+        onClose={() => setIsResetOpen(false)}
+        title={`Reset Password${resetTarget ? ` - ${resetTarget.fullName}` : ''}`}
+        maxWidth="max-w-md"
+      >
+        {resetError && (
+          <div className="mb-4 p-3 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 flex-shrink-0" />
+            <span>{resetError}</span>
+          </div>
+        )}
+        {resetSuccess && (
+          <div className="mb-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs rounded-xl flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+            <span>{resetSuccess}</span>
+          </div>
+        )}
+        <form onSubmit={handleResetSubmit} className="space-y-4">
+          <div className="text-xs text-slate-500">
+            Assign a new temporary password for <span className="font-semibold text-slate-800">{resetTarget?.email}</span>.
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">
+              New Password * (min. 6 chars)
+            </label>
+            <input
+              type="password"
+              required
+              minLength={6}
+              placeholder="Enter new temporary password"
+              value={resetPassword}
+              onChange={(e) => setResetPassword(e.target.value)}
+              className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+          <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+            <button
+              type="button"
+              onClick={() => setIsResetOpen(false)}
+              className="px-4 py-2 border border-slate-300 text-slate-700 font-semibold rounded-xl text-xs hover:bg-slate-50"
+            >
+              Close
+            </button>
+            <button
+              type="submit"
+              disabled={resetting}
+              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-xs shadow-sm disabled:opacity-50"
+            >
+              {resetting ? 'Saving...' : 'Save New Password'}
             </button>
           </div>
         </form>

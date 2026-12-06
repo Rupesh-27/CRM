@@ -42,6 +42,14 @@ public class AuthService {
     }
 
     public JwtAuthResponse loginEmployee(LoginRequest loginRequest) {
+        return authenticateWithRoleCheck(loginRequest, false);
+    }
+
+    public JwtAuthResponse loginCustomer(LoginRequest loginRequest) {
+        return authenticateWithRoleCheck(loginRequest, true);
+    }
+
+    private JwtAuthResponse authenticateWithRoleCheck(LoginRequest loginRequest, boolean requireCustomer) {
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
                         loginRequest.getEmail().trim(),
@@ -51,42 +59,18 @@ public class AuthService {
 
         UserPrincipal userPrincipal = (UserPrincipal) authentication.getPrincipal();
         User user = userRepository.findByEmail(userPrincipal.getEmail())
-                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException(requireCustomer ? "Customer account not found" : "User not found"));
 
-        if (user.getRole().getName() == RoleName.ROLE_CUSTOMER) {
+        boolean isCustomerAccount = user.getRole().getName() == RoleName.ROLE_CUSTOMER;
+        if (requireCustomer && !isCustomerAccount) {
+            throw new BadRequestException("Employee accounts must log in via internal employee login");
+        }
+        if (!requireCustomer && isCustomerAccount) {
             throw new BadRequestException("Customers must log in via the customer portal login");
         }
 
         SecurityContextHolder.getContext().setAuthentication(authentication);
-        String jwt = tokenProvider.generateToken(authentication);
-
-        return new JwtAuthResponse(
-                jwt,
-                user.getId(),
-                user.getFullName(),
-                user.getEmail(),
-                user.getRole().getName().name()
-        );
-    }
-
-    public JwtAuthResponse loginCustomer(LoginRequest loginRequest) {
-        Authentication authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(
-                        loginRequest.getEmail().trim(),
-                        loginRequest.getPassword()
-                )
-        );
-
-        UserPrincipal userPrincipal = (UserPrincipal) authentication.getPrincipal();
-        User user = userRepository.findByEmail(userPrincipal.getEmail())
-                .orElseThrow(() -> new ResourceNotFoundException("Customer account not found"));
-
-        if (user.getRole().getName() != RoleName.ROLE_CUSTOMER) {
-            throw new BadRequestException("Employee accounts must log in via internal employee login");
-        }
-
-        SecurityContextHolder.getContext().setAuthentication(authentication);
-        String jwt = tokenProvider.generateToken(authentication);
+        String jwt = tokenProvider.generateToken(authentication, loginRequest.isRememberMe());
 
         return new JwtAuthResponse(
                 jwt,
@@ -161,5 +145,21 @@ public class AuthService {
         dto.setActive(user.isActive());
         dto.setCreatedAt(user.getCreatedAt());
         return dto;
+    }
+
+    @Transactional
+    public void changePassword(UserPrincipal userPrincipal, ChangePasswordRequest request) {
+        if (userPrincipal == null) {
+            throw new BadRequestException("Full authentication is required to change password");
+        }
+        User user = userRepository.findById(userPrincipal.getId())
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+        if (!passwordEncoder.matches(request.getCurrentPassword(), user.getPassword())) {
+            throw new BadRequestException("Current password is incorrect");
+        }
+
+        user.setPassword(passwordEncoder.encode(request.getNewPassword()));
+        userRepository.save(user);
     }
 }

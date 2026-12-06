@@ -1,12 +1,18 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { Building2, Lock, Mail, AlertCircle, ArrowRight, Eye, EyeOff } from 'lucide-react';
+import { Modal } from '../../components/Modal';
+import { Lock, Mail, AlertCircle, ArrowRight, Eye, EyeOff, HelpCircle } from 'lucide-react';
+
+const REMEMBERED_CUST_EMAIL_KEY = 'rememberedCustomerEmail';
 
 export const CustomerLogin = () => {
-  const [email, setEmail] = useState('');
+  const savedEmail = localStorage.getItem(REMEMBERED_CUST_EMAIL_KEY) || '';
+  const [email, setEmail] = useState(savedEmail);
   const [password, setPassword] = useState('');
+  const [rememberMe, setRememberMe] = useState(Boolean(savedEmail));
   const [showPassword, setShowPassword] = useState(false);
+  const [forgotOpen, setForgotOpen] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const { loginCustomer } = useAuth();
@@ -17,7 +23,13 @@ export const CustomerLogin = () => {
     setError('');
     setLoading(true);
     try {
-      await loginCustomer(email.trim(), password.trim());
+      const cleanEmail = email.trim();
+      await loginCustomer(cleanEmail, password.trim(), rememberMe);
+      if (rememberMe) {
+        localStorage.setItem(REMEMBERED_CUST_EMAIL_KEY, cleanEmail);
+      } else {
+        localStorage.removeItem(REMEMBERED_CUST_EMAIL_KEY);
+      }
       navigate('/customer/dashboard');
     } catch (err) {
       setError(err.response?.data?.message || 'Login failed. Please verify credentials.');
@@ -27,19 +39,19 @@ export const CustomerLogin = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-slate-100 flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 py-8">
       <div className="w-full max-w-md">
         {/* Header Branding */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center p-2 bg-white rounded-2xl shadow-xl shadow-indigo-200 mb-4 border border-slate-200">
-            <img src="/logo.jpg" alt="Inzovate Technologies" className="w-14 h-14 rounded-xl object-cover shadow-sm" />
+            <img src="/logo.jpg" alt="Inzovate Technologies" className="w-14 h-14 rounded-xl object-contain" />
           </div>
-          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">Customer Portal</h2>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Customer Portal</h2>
           <p className="mt-1 text-sm text-slate-500">Inzovate Technologies Client Services</p>
         </div>
 
         {/* Login Card */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-8 shadow-xl">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xl">
           {error && (
             <div className="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm flex items-center gap-2.5">
               <AlertCircle className="w-5 h-5 flex-shrink-0" />
@@ -90,6 +102,25 @@ export const CustomerLogin = () => {
               </div>
             </div>
 
+            <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
+              <label className="inline-flex items-center gap-2 text-slate-600 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  className="w-4 h-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500"
+                />
+                <span>Remember me</span>
+              </label>
+              <button
+                type="button"
+                onClick={() => setForgotOpen(true)}
+                className="font-medium text-sky-600 hover:text-sky-700 transition"
+              >
+                Forgot password?
+              </button>
+            </div>
+
             <button
               type="submit"
               disabled={loading}
@@ -117,6 +148,33 @@ export const CustomerLogin = () => {
           </Link>
         </div>
       </div>
+
+      {/* Forgot Password Modal */}
+      <Modal isOpen={forgotOpen} onClose={() => setForgotOpen(false)} title="Customer Password Recovery" maxWidth="max-w-md">
+        <div className="space-y-4 text-sm text-slate-600">
+          <div className="flex items-start gap-3 p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-900">
+            <HelpCircle className="w-5 h-5 text-sky-600 flex-shrink-0 mt-0.5" />
+            <div>
+              <p className="font-semibold">Need help accessing your account?</p>
+              <p className="text-xs text-sky-800 mt-1">
+                Reach out to your Inzovate Account Manager or email <span className="font-semibold">support@inzovate.com</span> from your registered company email address.
+              </p>
+            </div>
+          </div>
+          <p className="text-xs text-slate-500">
+            Once signed in, you can change your password anytime under <strong>My Profile &rarr; Account Security</strong>.
+          </p>
+          <div className="flex justify-end pt-2">
+            <button
+              type="button"
+              onClick={() => setForgotOpen(false)}
+              className="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-xl text-xs"
+            >
+              Got it
+            </button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 };

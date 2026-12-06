@@ -1,5 +1,6 @@
 package com.abctech.crm.controller;
 
+import com.abctech.crm.dto.AdminResetPasswordRequest;
 import com.abctech.crm.dto.ApiResponse;
 import com.abctech.crm.dto.CreateEmployeeRequest;
 import com.abctech.crm.dto.UserSummaryDto;
@@ -56,5 +57,15 @@ public class UserController {
     public ResponseEntity<ApiResponse<UserSummaryDto>> toggleStatus(@PathVariable Long id, @RequestParam boolean active) {
         UserSummaryDto updated = userService.toggleUserStatus(id, active);
         return ResponseEntity.ok(ApiResponse.success("Employee status updated", updated));
+    }
+
+    @PatchMapping("/{id}/password")
+    @PreAuthorize("hasRole('ADMIN')")
+    @Operation(summary = "Reset an employee password (Admin only)")
+    public ResponseEntity<ApiResponse<UserSummaryDto>> resetEmployeePassword(
+            @PathVariable Long id,
+            @Valid @RequestBody AdminResetPasswordRequest request) {
+        UserSummaryDto updated = userService.resetEmployeePassword(id, request);
+        return ResponseEntity.ok(ApiResponse.success("Employee password reset successfully", updated));
     }
 }

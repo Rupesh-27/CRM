@@ -1,12 +1,18 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { Lock, Mail, AlertCircle, ArrowRight, Eye, EyeOff } from 'lucide-react';
+import { Modal } from '../../components/Modal';
+import { Lock, Mail, AlertCircle, ArrowRight, Eye, EyeOff, HelpCircle } from 'lucide-react';
+
+const REMEMBERED_EMAIL_KEY = 'rememberedEmployeeEmail';
 
 export const EmployeeLogin = () => {
-  const [email, setEmail] = useState('');
+  const savedEmail = localStorage.getItem(REMEMBERED_EMAIL_KEY) || '';
+  const [email, setEmail] = useState(savedEmail);
   const [password, setPassword] = useState('');
+  const [rememberMe, setRememberMe] = useState(Boolean(savedEmail));
   const [showPassword, setShowPassword] = useState(false);
+  const [forgotOpen, setForgotOpen] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const { loginEmployee } = useAuth();
@@ -17,7 +23,13 @@ export const EmployeeLogin = () => {
     setError('');
     setLoading(true);
     try {
-      await loginEmployee(email.trim(), password.trim());
+      const cleanEmail = email.trim();
+      await loginEmployee(cleanEmail, password.trim(), rememberMe);
+      if (rememberMe) {
+        localStorage.setItem(REMEMBERED_EMAIL_KEY, cleanEmail);
+      } else {
+        localStorage.removeItem(REMEMBERED_EMAIL_KEY);
+      }
       navigate('/dashboard');
     } catch (err) {
       setError(err.response?.data?.message || 'Login failed. Please verify credentials.');
@@ -94,6 +106,25 @@ export const EmployeeLogin = () => {
               </div>
             </div>
 
+            <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
+              <label className="inline-flex items-center gap-2 text-slate-600 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  className="w-4 h-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500"
+                />
+                <span>Remember me</span>
+              </label>
+              <button
+                type="button"
+                onClick={() => setForgotOpen(true)}
+                className="font-medium text-sky-600 hover:text-sky-700 transition"
+              >
+                Forgot password?
+              </button>
+            </div>
+
             <button
               type="submit"
               disabled={loading}
@@ -121,6 +152,33 @@ export const EmployeeLogin = () => {
           </Link>
         </div>
       </div>
+
+      {/* Forgot Password Assistance Modal */}
+      <Modal isOpen={forgotOpen} onClose={() => setForgotOpen(false)} title="Reset Employee Password" maxWidth="max-w-md">
+        <div className="space-y-4 text-sm text-slate-600">
+          <div className="flex items-start gap-3 p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-900">
+            <HelpCircle className="w-5 h-5 text-sky-600 flex-shrink-0 mt-0.5" />
+            <div>
+              <p className="font-semibold">Need a password reset?</p>
+              <p className="text-xs text-sky-800 mt-1">
+                For security, employee passwords are reset by your System Administrator inside <strong>Employee Management</strong>.
+              </p>
+            </div>
+          </div>
+          <p className="text-xs text-slate-500 leading-relaxed">
+            Contact your CRM Administrator (or IT support at <span className="font-semibold text-slate-700">support@inzovate.com</span>) to issue a temporary password, then update it anytime from your profile menu.
+          </p>
+          <div className="flex justify-end pt-2">
+            <button
+              type="button"
+              onClick={() => setForgotOpen(false)}
+              className="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-xl text-xs"
+            >
+              Got it
+            </button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 };

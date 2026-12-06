@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../api/axios';
-import { User, Mail, Phone, Building2, MapPin, CheckCircle, AlertCircle } from 'lucide-react';
+import { ChangePasswordModal } from '../../components/ChangePasswordModal';
+import { User, KeyRound, CheckCircle, AlertCircle } from 'lucide-react';
 
 export const CustomerProfilePage = () => {
   const [profile, setProfile] = useState(null);
+  const [changePwdOpen, setChangePwdOpen] = useState(false);
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -163,6 +165,32 @@ export const CustomerProfilePage = () => {
           </div>
         </form>
       </div>
+
+      {/* Account Security Card */}
+      <div className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-8 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+            <KeyRound className="w-4 h-4 text-indigo-600" />
+            <span>Account Security & Password</span>
+          </h2>
+          <p className="text-xs text-slate-500 mt-1">
+            Update your login password regularly to keep your company portal secure
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setChangePwdOpen(true)}
+          className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-xl text-xs border border-slate-200 transition flex items-center justify-center gap-2 flex-shrink-0"
+        >
+          <KeyRound className="w-3.5 h-3.5 text-indigo-600" />
+          <span>Change Password</span>
+        </button>
+      </div>
+
+      <ChangePasswordModal
+        isOpen={changePwdOpen}
+        onClose={() => setChangePwdOpen(false)}
+      />
     </div>
   );
 };

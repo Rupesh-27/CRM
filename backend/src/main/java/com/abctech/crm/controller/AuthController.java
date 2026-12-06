@@ -57,4 +57,13 @@ public class AuthController {
         UserSummaryDto user = authService.getCurrentUser(userPrincipal);
         return ResponseEntity.ok(ApiResponse.success(user));
     }
+
+    @PostMapping("/change-password")
+    @Operation(summary = "Change password for currently authenticated user")
+    public ResponseEntity<ApiResponse<String>> changePassword(
+            @AuthenticationPrincipal UserPrincipal userPrincipal,
+            @Valid @RequestBody ChangePasswordRequest request) {
+        authService.changePassword(userPrincipal, request);
+        return ResponseEntity.ok(ApiResponse.success("Password updated successfully", "Password changed"));
+    }
 }

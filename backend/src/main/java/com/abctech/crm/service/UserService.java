@@ -1,5 +1,6 @@
 package com.abctech.crm.service;
 
+import com.abctech.crm.dto.AdminResetPasswordRequest;
 import com.abctech.crm.dto.CreateEmployeeRequest;
 import com.abctech.crm.dto.UserSummaryDto;
 import com.abctech.crm.entity.Role;
@@ -88,6 +89,18 @@ public class UserService {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
         user.setActive(active);
+        user = userRepository.save(user);
+        return mapToDto(user);
+    }
+
+    @Transactional
+    public UserSummaryDto resetEmployeePassword(Long id, AdminResetPasswordRequest request) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
+        if (user.getRole().getName() == RoleName.ROLE_CUSTOMER) {
+            throw new BadRequestException("Cannot reset customer portal password from employee administration");
+        }
+        user.setPassword(passwordEncoder.encode(request.getNewPassword()));
         user = userRepository.save(user);
         return mapToDto(user);
     }

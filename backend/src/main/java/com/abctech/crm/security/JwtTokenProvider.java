@@ -21,19 +21,27 @@ public class JwtTokenProvider {
 
     private final SecretKey key;
     private final long jwtExpirationMs;
+    private final long rememberMeExpirationMs;
 
     public JwtTokenProvider(
             @Value("${app.jwt.secret}") String jwtSecret,
-            @Value("${app.jwt.expiration-ms:86400000}") long jwtExpirationMs) {
+            @Value("${app.jwt.expiration-ms:86400000}") long jwtExpirationMs,
+            @Value("${app.jwt.remember-me-expiration-ms:2592000000}") long rememberMeExpirationMs) {
         byte[] keyBytes = Decoders.BASE64.decode(jwtSecret);
         this.key = Keys.hmacShaKeyFor(keyBytes);
         this.jwtExpirationMs = jwtExpirationMs;
+        this.rememberMeExpirationMs = rememberMeExpirationMs;
     }
 
     public String generateToken(Authentication authentication) {
+        return generateToken(authentication, false);
+    }
+
+    public String generateToken(Authentication authentication, boolean rememberMe) {
         UserPrincipal userPrincipal = (UserPrincipal) authentication.getPrincipal();
         Date now = new Date();
-        Date expiryDate = new Date(now.getTime() + jwtExpirationMs);
+        long duration = rememberMe ? rememberMeExpirationMs : jwtExpirationMs;
+        Date expiryDate = new Date(now.getTime() + duration);
 
         String roles = userPrincipal.getAuthorities().stream()
                 .map(GrantedAuthority::getAuthority)

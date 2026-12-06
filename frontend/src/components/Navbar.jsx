@@ -1,11 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { LogOut, Menu, X, Mail, Shield, LayoutDashboard, ChevronDown } from 'lucide-react';
+import { ChangePasswordModal } from './ChangePasswordModal';
+import { LogOut, Menu, X, Mail, Shield, LayoutDashboard, ChevronDown, KeyRound } from 'lucide-react';
 
 export const Navbar = ({ onToggleSidebar, isSidebarOpen }) => {
   const { user, logout } = useAuth();
   const [profileOpen, setProfileOpen] = useState(false);
+  const [changePwdOpen, setChangePwdOpen] = useState(false);
   const dropdownRef = useRef(null);
 
   const getRoleLabel = (role) => {
@@ -122,6 +124,18 @@ export const Navbar = ({ onToggleSidebar, isSidebarOpen }) => {
                   <LayoutDashboard className="w-4 h-4 text-slate-400" />
                   <span>Dashboard</span>
                 </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setProfileOpen(false);
+                    setChangePwdOpen(true);
+                  }}
+                  role="menuitem"
+                  className="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition text-left"
+                >
+                  <KeyRound className="w-4 h-4 text-slate-400" />
+                  <span>Change Password</span>
+                </button>
               </div>
 
               <div className="border-t border-slate-100 pt-1">
@@ -151,6 +165,11 @@ export const Navbar = ({ onToggleSidebar, isSidebarOpen }) => {
           <LogOut className="w-5 h-5" />
         </button>
       </div>
+
+      <ChangePasswordModal
+        isOpen={changePwdOpen}
+        onClose={() => setChangePwdOpen(false)}
+      />
     </header>
   );
 };
