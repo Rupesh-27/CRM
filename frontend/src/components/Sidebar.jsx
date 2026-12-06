@@ -84,7 +84,7 @@ export const Sidebar = ({ isOpen = false, onClose }) => {
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
                     isActive
-                      ? 'bg-gradient-to-r from-sky-500 via-sky-600 to-blue-600 text-white shadow-md shadow-sky-500/25 font-semibold'
+                      ? 'bg-sky-600 text-white shadow-sm font-semibold'
                       : 'text-slate-400 hover:bg-slate-800/80 hover:text-slate-200'
                   }`
                 }
@@ -97,12 +97,11 @@ export const Sidebar = ({ isOpen = false, onClose }) => {
         </div>
 
         <div className="bg-slate-800/60 rounded-xl p-3 border border-slate-700/60 text-xs text-slate-400 mt-4">
-          <div className="flex items-center gap-2 mb-1.5">
-            <img src="/logo.jpg" alt="Inzovate Technologies" className="w-6 h-6 rounded-md object-cover border border-slate-600" />
+          <div className="flex items-center gap-2 mb-1">
+            <img src="/logo.jpg" alt="Inzovate Technologies" className="w-6 h-6 rounded-md object-contain bg-white border border-slate-600" />
             <div className="font-semibold text-slate-200">Inzovate Technologies</div>
           </div>
-          <div>CRM System v1.0.0</div>
-          <div className="mt-1 text-[11px] text-slate-500">Connected: PostgreSQL</div>
+          <div className="text-[11px] text-slate-400">Enterprise CRM Workspace</div>
         </div>
       </aside>
     </>

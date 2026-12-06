@@ -47,19 +47,19 @@ export const CustomerDashboardPage = () => {
       {/* Tutorial Callout Banner */}
       <TutorialPromptBanner type="customer" />
 
-      {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-indigo-800 to-indigo-600 rounded-2xl p-6 sm:p-8 text-white shadow-xl shadow-indigo-600/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
-            {data?.welcomeMessage || 'Customer Workspace'}
+      {/* Enterprise Client Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200/80">
+        <div className="min-w-0">
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight break-words">
+            {data?.welcomeMessage || 'Client Workspace'}
           </h1>
-          <p className="mt-1 text-indigo-100 text-sm">
+          <p className="mt-1 text-slate-500 text-xs sm:text-sm">
             Track real-time progress on your active projects and submit new software requirements
           </p>
         </div>
         <Link
           to="/customer/enquiries"
-          className="px-4 py-2.5 bg-white text-indigo-600 font-semibold rounded-xl text-xs hover:bg-indigo-50 transition shadow-sm flex items-center gap-1.5"
+          className="px-4 py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-xl text-xs transition shadow-sm inline-flex items-center justify-center gap-1.5 w-full sm:w-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Submit New Enquiry</span>

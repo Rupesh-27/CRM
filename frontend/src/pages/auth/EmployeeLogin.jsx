@@ -39,15 +39,11 @@ export const EmployeeLogin = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-sky-50 relative overflow-hidden flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 py-8">
-      {/* Subtle ambient background glows matching Inzovate brand */}
-      <div className="absolute top-1/4 -left-20 w-96 h-96 bg-sky-200/40 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-blue-200/35 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="w-full max-w-md relative z-10">
+    <div className="min-h-screen bg-slate-50 flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 py-8">
+      <div className="w-full max-w-md">
         {/* Header Branding */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center p-2 bg-white rounded-2xl shadow-lg shadow-sky-200/70 mb-4 border border-slate-200/90">
+        <div className="text-center mb-7">
+          <div className="inline-flex items-center justify-center p-2 bg-white rounded-2xl shadow-sm mb-4 border border-slate-200">
             <img src="/logo.jpg" alt="Inzovate Technologies" className="w-14 h-14 rounded-xl object-contain" />
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Inzovate Technologies</h2>
@@ -55,7 +51,7 @@ export const EmployeeLogin = () => {
         </div>
 
         {/* Login Card */}
-        <div className="bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-8 shadow-xl shadow-slate-200/60">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
           {error && (
             <div className="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm flex items-center gap-2.5">
               <AlertCircle className="w-5 h-5 flex-shrink-0" />
@@ -134,7 +130,7 @@ export const EmployeeLogin = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full mt-2 py-3 px-4 bg-gradient-to-r from-sky-500 via-sky-600 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold rounded-xl text-sm shadow-md shadow-sky-500/25 transition flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full mt-2 py-3 px-4 bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-xl text-sm shadow-sm transition flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {loading ? (
                 <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />

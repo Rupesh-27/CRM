@@ -42,7 +42,7 @@ export const TutorialPromptBanner = ({ type = 'admin' }) => {
   };
 
   return (
-    <div className="relative bg-gradient-to-r from-sky-50 via-white to-indigo-50 border border-sky-200/90 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+    <div className="relative bg-white border border-sky-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
       <div className="pr-8 sm:pr-0 min-w-0">
         <div className="text-xs sm:text-sm font-bold text-slate-900">{copy.title}</div>
         <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">{copy.subtitle}</p>
@@ -52,7 +52,7 @@ export const TutorialPromptBanner = ({ type = 'admin' }) => {
         <button
           type="button"
           onClick={() => openTutorial(type)}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs font-semibold shadow-sm transition whitespace-nowrap"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shadow-sm transition whitespace-nowrap"
         >
           <PlayCircle className="w-4 h-4" />
           <span>Start Tutorial</span>

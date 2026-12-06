@@ -41,11 +41,11 @@ export const CustomerLogin = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 py-8">
+    <div className="min-h-screen bg-slate-50 flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 py-8">
       <div className="w-full max-w-md">
         {/* Header Branding */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center p-2 bg-white rounded-2xl shadow-xl shadow-indigo-200 mb-4 border border-slate-200">
+        <div className="text-center mb-7">
+          <div className="inline-flex items-center justify-center p-2 bg-white rounded-2xl shadow-sm mb-4 border border-slate-200">
             <img src="/logo.jpg" alt="Inzovate Technologies" className="w-14 h-14 rounded-xl object-contain" />
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Customer Portal</h2>
@@ -53,7 +53,7 @@ export const CustomerLogin = () => {
         </div>
 
         {/* Login Card */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xl">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
           {error && (
             <div className="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm flex items-center gap-2.5">
               <AlertCircle className="w-5 h-5 flex-shrink-0" />
@@ -132,7 +132,7 @@ export const CustomerLogin = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full mt-2 py-3 px-4 bg-gradient-to-r from-sky-500 via-sky-600 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold rounded-xl text-sm shadow-md shadow-sky-500/25 transition flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full mt-2 py-3 px-4 bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-xl text-sm shadow-sm transition flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {loading ? (
                 <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />

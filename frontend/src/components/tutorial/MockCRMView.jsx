@@ -221,12 +221,19 @@ export const MockCRMView = ({ screen, tutorialType = 'admin' }) => {
         ? 'Your Personal Sales Pipeline, Assigned Leads & Follow-ups'
         : 'System Administration & Full Company Analytics Dashboard';
 
+    const overviewTitle =
+      tutorialType === 'manager'
+        ? 'Sales Team Overview'
+        : tutorialType === 'sales'
+        ? 'My Sales Workspace'
+        : 'Executive Overview';
+
     return (
       <MockInternalShell activeNav="dashboard" tutorialType={tutorialType}>
         <div className="space-y-6">
-          <div className="bg-gradient-to-r from-sky-600 to-blue-700 rounded-2xl p-5 sm:p-7 text-white">
-            <h1 className="text-xl sm:text-2xl font-bold">Welcome back, {meta.userName}!</h1>
-            <p className="text-xs sm:text-sm text-sky-100 mt-1">{subtitle}</p>
+          <div className="pb-2 border-b border-slate-200">
+            <h1 className="text-xl sm:text-2xl font-bold text-slate-900">{overviewTitle}</h1>
+            <p className="text-xs sm:text-sm text-slate-500 mt-1">{meta.userName} &bull; {subtitle}</p>
           </div>
           <div data-tour-id="tour-dashboard-kpis" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {dashboardCards.map((c) => (
@@ -552,9 +559,9 @@ export const MockCRMView = ({ screen, tutorialType = 'admin' }) => {
     return (
       <MockCustomerShell activeTab="dashboard">
         <div className="space-y-6">
-          <div className="bg-gradient-to-r from-indigo-800 to-indigo-600 rounded-2xl p-6 text-white">
-            <h1 className="text-xl sm:text-2xl font-bold">Welcome, Elena Vance!</h1>
-            <p className="text-xs sm:text-sm text-indigo-100 mt-1">Track real-time progress on your projects and submit requirements</p>
+          <div className="pb-2 border-b border-slate-200">
+            <h1 className="text-xl sm:text-2xl font-bold text-slate-900">Elena Vance &bull; Client Workspace</h1>
+            <p className="text-xs sm:text-sm text-slate-500 mt-1">Track real-time progress on your projects and submit requirements</p>
           </div>
           <div data-tour-id="tour-cust-dashboard-cards" className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
