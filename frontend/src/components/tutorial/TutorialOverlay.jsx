@@ -194,35 +194,6 @@ export const TutorialOverlay = () => {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2">
-            {/* Previous Icon Button */}
-            <button
-              type="button"
-              onClick={() => setStepIndex((prev) => Math.max(0, prev - 1))}
-              disabled={stepIndex === 0}
-              aria-label="Previous step"
-              title="Previous step"
-              className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 disabled:opacity-35 disabled:cursor-not-allowed transition"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-
-            {/* Next Icon Button */}
-            <button
-              type="button"
-              onClick={() => {
-                if (stepIndex + 1 < steps.length) {
-                  setStepIndex(stepIndex + 1);
-                } else {
-                  closeTutorial();
-                }
-              }}
-              aria-label="Next step"
-              title="Next step"
-              className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-
             {/* Voice Mute / Unmute Icon */}
             <button
               type="button"
@@ -283,7 +254,7 @@ export const TutorialOverlay = () => {
 
       {/* Separate Floating Explanation Popup */}
       <div
-        className={`fixed left-1/2 -translate-x-1/2 z-[68] w-[calc(100%-1.5rem)] max-w-md pointer-events-none transition-all duration-300 ${
+        className={`fixed left-1/2 -translate-x-1/2 z-[68] w-[calc(100%-1.5rem)] max-w-md pointer-events-auto transition-all duration-300 ${
           placePopupTop ? 'top-[70px]' : 'bottom-4 sm:bottom-6'
         }`}
       >
@@ -292,7 +263,7 @@ export const TutorialOverlay = () => {
             <span className="px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 text-[11px] font-bold uppercase tracking-wider">
               {currentStep.role}
             </span>
-            <span className="text-[11px] font-medium text-slate-400">
+            <span className="text-[11px] font-medium text-slate-500">
               {voiceEnabled ? '🔊 Narrating...' : 'Auto-playing...'}
             </span>
           </div>
@@ -300,6 +271,40 @@ export const TutorialOverlay = () => {
           <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
             {currentStep.description}
           </p>
+
+          {/* Visible Previous & Next Icon Controls inside Popup */}
+          <div className="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span className="text-xs font-semibold text-slate-400">
+              Step {stepIndex + 1} of {steps.length}
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setStepIndex((prev) => Math.max(0, prev - 1))}
+                disabled={stepIndex === 0}
+                aria-label="Previous step"
+                title="Previous step"
+                className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (stepIndex + 1 < steps.length) {
+                    setStepIndex(stepIndex + 1);
+                  } else {
+                    closeTutorial();
+                  }
+                }}
+                aria-label="Next step"
+                title="Next step"
+                className="p-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white shadow-sm transition"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
