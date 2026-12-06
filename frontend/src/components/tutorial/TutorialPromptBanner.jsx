@@ -2,7 +2,30 @@ import React, { useState } from 'react';
 import { useTutorial } from '../../context/TutorialContext';
 import { PlayCircle, Sparkles, X } from 'lucide-react';
 
-export const TutorialPromptBanner = ({ type = 'employee' }) => {
+const BANNER_COPY = {
+  admin: {
+    title: 'New to Inzovate CRM? Check out your 12-Step Admin Tutorial!',
+    subtitle:
+      'Watch an automated mock walkthrough of organization KPIs, leads, deals, projects, PDF reports, and employee management (also available anytime in the top bar).'
+  },
+  manager: {
+    title: 'New to Inzovate CRM? Check out your 10-Step Sales Manager Tutorial!',
+    subtitle:
+      'Watch a guided mock tour of team dashboards, lead assignment, project creation, milestones, and PDF reports (also available anytime in the top bar).'
+  },
+  sales: {
+    title: 'New to Inzovate CRM? Check out your 8-Step Sales Executive Tutorial!',
+    subtitle:
+      'Watch a guided mock tour of assigned leads, status qualification, follow-ups, deal conversion, and project milestones (also available anytime in the top bar).'
+  },
+  customer: {
+    title: 'New to the Customer Portal? Check out your 5-Step Tutorial!',
+    subtitle:
+      'Take a quick guided tour of enquiries, live project milestones, and profile settings (also available anytime in the top bar).'
+  }
+};
+
+export const TutorialPromptBanner = ({ type = 'admin' }) => {
   const storageKey = `inzovate_tour_banner_dismissed_${type}`;
   const [dismissed, setDismissed] = useState(
     () => sessionStorage.getItem(storageKey) === '1'
@@ -11,16 +34,12 @@ export const TutorialPromptBanner = ({ type = 'employee' }) => {
 
   if (dismissed) return null;
 
+  const copy = BANNER_COPY[type] || BANNER_COPY.admin;
+
   const handleDismiss = () => {
     sessionStorage.setItem(storageKey, '1');
     setDismissed(true);
   };
-
-  const handleStart = () => {
-    openTutorial(type);
-  };
-
-  const isCustomer = type === 'customer';
 
   return (
     <div className="relative bg-gradient-to-r from-sky-50 via-white to-indigo-50 border border-sky-200/90 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
@@ -29,23 +48,15 @@ export const TutorialPromptBanner = ({ type = 'employee' }) => {
           <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
         </div>
         <div className="min-w-0">
-          <div className="text-xs sm:text-sm font-bold text-slate-900">
-            {isCustomer
-              ? 'New to the Customer Portal? Check out the interactive Tutorial!'
-              : 'New to Inzovate CRM? Check out the step-by-step Tutorial!'}
-          </div>
-          <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-            {isCustomer
-              ? 'Take a quick guided tour of enquiries, live project milestones, and profile settings (also available anytime in the top bar).'
-              : 'Watch an automated mock walkthrough of leads, follow-ups, deals, projects, and reports (also available anytime in the top bar).'}
-          </p>
+          <div className="text-xs sm:text-sm font-bold text-slate-900">{copy.title}</div>
+          <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">{copy.subtitle}</p>
         </div>
       </div>
 
       <div className="flex items-center gap-2 sm:flex-shrink-0">
         <button
           type="button"
-          onClick={handleStart}
+          onClick={() => openTutorial(type)}
           className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs font-semibold shadow-sm transition whitespace-nowrap"
         >
           <PlayCircle className="w-4 h-4" />

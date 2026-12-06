@@ -1,135 +1,353 @@
-export const EMPLOYEE_TUTORIAL_STEPS = [
+export const getTutorialRoleType = (role) => {
+  switch (role) {
+    case 'ROLE_MANAGER':
+      return 'manager';
+    case 'ROLE_SALES_EXECUTIVE':
+      return 'sales';
+    case 'ROLE_CUSTOMER':
+      return 'customer';
+    case 'ROLE_ADMIN':
+    default:
+      return 'admin';
+  }
+};
+
+export const ADMIN_TUTORIAL_STEPS = [
   {
-    id: 'emp-login',
+    id: 'admin-login',
     screen: 'login',
     targetId: 'tour-login-card',
-    role: 'All Staff Roles',
-    title: '1. Internal Staff Portal Login',
+    role: 'Administrator',
+    title: '1. Administrator Portal Login',
     description:
-      'Employees sign in with their @inzovate.com work email and password. Checking Remember Me keeps you signed in for 30 days.',
+      'Sign in with your @inzovate.com administrator credentials. Checking Remember Me keeps you signed in for 30 days.',
     voiceText:
-      'Step 1. Employees sign in at the internal portal using their Inzovate work email and password. You can also check Remember Me to stay signed in.'
+      'Step 1. Administrators sign in at the internal portal using their Inzovate work email and password.'
   },
   {
-    id: 'emp-dashboard',
+    id: 'admin-dashboard',
     screen: 'dashboard',
     targetId: 'tour-dashboard-kpis',
-    role: 'Admin / Manager / Sales',
-    title: '2. Role-Based Command Dashboard',
+    role: 'Administrator',
+    title: '2. Organization-Wide Analytics Dashboard',
     description:
-      'Each role sees live KPIs tailored to their work: Total Customers, Active Leads, Closed Sales Value, and Pending Follow-ups.',
+      'Monitor company-wide totals: active Customers, total Leads, Closed Sales Value across all reps, and Pending Follow-ups.',
     voiceText:
-      'Step 2. After signing in, the dashboard displays live performance metrics tailored to your role, including customers, leads, revenue won, and pending follow-ups.'
+      'Step 2. The Administrator Dashboard displays real-time organization metrics, including total customers, leads, won sales revenue, and pending follow-ups.'
   },
   {
-    id: 'emp-customers',
+    id: 'admin-customers',
     screen: 'customers',
     targetId: 'tour-customers-table',
-    role: 'Sales & Management',
-    title: '3. Customer Directory Management',
+    role: 'Administrator',
+    title: '3. Full Customer Directory & Oversight',
     description:
-      'View all active client accounts, search by company or email, assign account representatives, or safely deactivate old records.',
+      'Search, edit, assign sales reps, or safely deactivate customer accounts across the entire company.',
     voiceText:
-      'Step 3. In the Customers section, staff can search client accounts, check assigned representatives, and add or update customer profiles.'
+      'Step 3. Under Customers, administrators can search client records, review assigned executives, or manage active customer accounts.'
   },
   {
-    id: 'emp-leads-create',
+    id: 'admin-leads-inbound',
     screen: 'leads-new',
     targetId: 'tour-leads-inbound',
-    role: 'Sales & Inbound Portal',
-    title: '4. Capture & Inbound Leads',
+    role: 'Administrator',
+    title: '4. Leads & Customer Portal Enquiries',
     description:
-      'New opportunities come in from the Customer Portal or are added directly by staff with estimated deal value and service scope.',
+      'View every prospect added by sales staff or submitted directly by clients through the Customer Portal.',
     voiceText:
-      'Step 4. Prospective clients appear under Leads and Enquiries, whether added manually by sales or submitted directly from the Customer Portal.'
+      'Step 4. Inbound enquiries from the Customer Portal and staff-created opportunities appear together in Leads and Enquiries.'
   },
   {
-    id: 'emp-leads-assign',
+    id: 'admin-leads-assign',
+    screen: 'leads-new',
+    targetId: 'tour-lead-assign-btn',
+    role: 'Administrator',
+    title: '5. Assign Leads to Sales Executives',
+    description:
+      'Use the Assign action to route unassigned opportunities to any active Sales Executive.',
+    voiceText:
+      'Step 5. Click the Assign icon to route unassigned leads directly to a Sales Executive.'
+  },
+  {
+    id: 'admin-leads-qualify',
+    screen: 'leads-qualified',
+    targetId: 'tour-lead-status-badge',
+    role: 'Administrator',
+    title: '6. Track Qualification Progress',
+    description:
+      'Track each opportunity from NEW through CONTACTED and INTERESTED as sales conversations advance.',
+    voiceText:
+      'Step 6. Lead status badges update live from New to Contacted and Interested as deals move forward.'
+  },
+  {
+    id: 'admin-followups',
+    screen: 'followups',
+    targetId: 'tour-followup-complete',
+    role: 'Administrator',
+    title: '7. Supervise Follow-Up Schedules',
+    description:
+      'Monitor Upcoming and Overdue team calls across all executives and resolve completed touchpoints.',
+    voiceText:
+      'Step 7. In Follow-ups, monitor upcoming and overdue client calls across the company and mark completed tasks done.'
+  },
+  {
+    id: 'admin-leads-convert',
+    screen: 'leads-qualified',
+    targetId: 'tour-lead-convert-btn',
+    role: 'Administrator',
+    title: '8. Convert Qualified Lead to Won Deal',
+    description:
+      'Clicking Convert automatically creates the Customer record, sets the lead to CONVERTED, and opens a WON Deal.',
+    voiceText:
+      'Step 8. Clicking Convert automatically creates the customer account and records a closed Won Deal.'
+  },
+  {
+    id: 'admin-deals',
+    screen: 'deals',
+    targetId: 'tour-deals-summary',
+    role: 'Administrator',
+    title: '9. Company Revenue & Deals Pipeline',
+    description:
+      'Review total converted company revenue and every OPEN, WON, or LOST deal in real time.',
+    voiceText:
+      'Step 9. Deals and Sales tracks total company revenue and gives full visibility into active and won contracts.'
+  },
+  {
+    id: 'admin-projects-init',
+    screen: 'projects-start',
+    targetId: 'tour-project-team',
+    role: 'Administrator',
+    title: '10. Initialize Projects & Assign Teams',
+    description:
+      'Launch customer delivery projects linked to won deals and assign the responsible engineering squad.',
+    voiceText:
+      'Step 10. Under Customer Projects, launch delivery projects linked to closed deals and assign engineering teams.'
+  },
+  {
+    id: 'admin-projects-milestone',
+    screen: 'projects-complete',
+    targetId: 'tour-project-progress',
+    role: 'Administrator',
+    title: '11. Project Milestones & Client Portal Sync',
+    description:
+      'Milestone updates advance progress from 0% to 100% COMPLETED and sync immediately to the Customer Portal.',
+    voiceText:
+      'Step 11. Posting milestone updates moves progress to 100 percent Completed and syncs live to the customer portal.'
+  },
+  {
+    id: 'admin-reports-employees',
+    screen: 'reports-admin',
+    targetId: 'tour-export-pdf-btn',
+    role: 'Administrator (Exclusive)',
+    title: '12. PDF Reports & Employee Access Control',
+    description:
+      'Download official PDF sales audit reports and manage staff accounts, roles, activations, and password resets.',
+    voiceText:
+      'Step 12. Administrators can export branded PDF sales reports and manage employee accounts, roles, and password resets.'
+  }
+];
+
+export const MANAGER_TUTORIAL_STEPS = [
+  {
+    id: 'mgr-login',
+    screen: 'login',
+    targetId: 'tour-login-card',
+    role: 'Sales Manager',
+    title: '1. Sales Manager Portal Login',
+    description:
+      'Sign in with your manager @inzovate.com account. Notice your portal is tailored for team oversight and project delivery.',
+    voiceText:
+      'Step 1. Sales Managers sign in at the internal portal to manage team leads, deals, projects, and reports.'
+  },
+  {
+    id: 'mgr-dashboard',
+    screen: 'dashboard',
+    targetId: 'tour-dashboard-kpis',
+    role: 'Sales Manager',
+    title: '2. Team Sales & Pipeline Dashboard',
+    description:
+      'View your Sales Team Size, Total Team Leads, Team Sales Won revenue, and Pending Team Follow-ups.',
+    voiceText:
+      'Step 2. Your Manager Dashboard highlights team size, total team leads, team sales won, and pending follow-ups.'
+  },
+  {
+    id: 'mgr-customers',
+    screen: 'customers',
+    targetId: 'tour-customers-table',
+    role: 'Sales Manager',
+    title: '3. Client Accounts & Rep Assignments',
+    description:
+      'Review all company customers, edit client information, and verify which Sales Executive owns each account.',
+    voiceText:
+      'Step 3. Under Customers, review all client profiles and check which sales executive manages each account.'
+  },
+  {
+    id: 'mgr-leads-assign',
     screen: 'leads-new',
     targetId: 'tour-lead-assign-btn',
     role: 'Sales Manager',
-    title: '5. Manager Assigns Lead to Executive',
+    title: '4. Assign Inbound Leads to Your Team',
     description:
-      'A Sales Manager assigns inbound unassigned leads to a specific Sales Executive so every client receives immediate attention.',
+      'Inspect incoming Customer Portal enquiries and click Assign to distribute leads to your Sales Executives.',
     voiceText:
-      'Step 5. The Sales Manager clicks the Assign icon to route each new lead to a Sales Executive on the team.'
+      'Step 4. Under Leads and Enquiries, click the Assign icon to distribute inbound leads to your sales executives.'
   },
   {
-    id: 'emp-leads-qualify',
+    id: 'mgr-leads-qualify',
     screen: 'leads-qualified',
     targetId: 'tour-lead-status-badge',
-    role: 'Sales Executive',
-    title: '6. Lead Status Qualification',
+    role: 'Sales Manager',
+    title: '5. Monitor Lead Qualification',
     description:
-      'Sales Executives contact the prospect and advance the lead status step-by-step: NEW to CONTACTED to INTERESTED.',
+      'Track how your team moves leads from NEW through CONTACTED and INTERESTED toward closing.',
     voiceText:
-      'Step 6. As conversations progress, the Sales Executive updates the lead status from New, to Contacted, to Interested.'
+      'Step 5. Monitor lead status progression across your team from New to Contacted and Interested.'
   },
   {
-    id: 'emp-followups',
+    id: 'mgr-followups',
     screen: 'followups',
     targetId: 'tour-followup-complete',
-    role: 'Sales Executive',
-    title: '7. Follow-Ups & Reminders',
+    role: 'Sales Manager',
+    title: '6. Oversee Team Follow-Ups',
     description:
-      'Schedule calls and demos, filter Upcoming or Overdue touchpoints, and click Mark Done once the client meeting finishes.',
+      'Check Upcoming and Overdue client touchpoints across your sales team so no opportunity goes cold.',
     voiceText:
-      'Step 7. In Follow-ups, reps schedule client calls, monitor upcoming or overdue tasks, and mark meetings complete with resolution notes.'
+      'Step 6. Track upcoming and overdue team follow-ups to ensure every prospect gets timely contact.'
   },
   {
-    id: 'emp-leads-convert',
-    screen: 'leads-qualified',
-    targetId: 'tour-lead-convert-btn',
-    role: 'Sales Executive',
-    title: '8. Convert Lead to Won Deal',
-    description:
-      'Clicking Convert automatically marks the lead CONVERTED, creates the verified Customer account, and logs a WON Deal.',
-    voiceText:
-      'Step 8. Once the client approves the proposal, clicking Convert automatically creates the Customer record and records a Won Deal.'
-  },
-  {
-    id: 'emp-deals',
+    id: 'mgr-deals',
     screen: 'deals',
     targetId: 'tour-deals-summary',
-    role: 'Sales & Management',
-    title: '9. Sales Pipeline & Revenue Tracking',
+    role: 'Sales Manager',
+    title: '7. Team Revenue & Deals Pipeline',
     description:
-      'Every converted deal flows into Deals and Sales, updating total converted revenue and active contract pipelines in real time.',
+      'Review won contracts converted by your sales executives alongside active deals in negotiation.',
     voiceText:
-      'Step 9. Converted opportunities appear in Deals and Sales, updating company-wide revenue and closed contract totals immediately.'
+      'Step 7. In Deals and Sales, monitor closed won revenue and active negotiations across your team.'
   },
   {
-    id: 'emp-projects-init',
+    id: 'mgr-projects-init',
     screen: 'projects-start',
     targetId: 'tour-project-team',
     role: 'Sales Manager',
-    title: '10. Initialize Project & Assign Team',
+    title: '8. Launch Projects & Assign Delivery Teams',
     description:
-      'The Manager creates an engineering project linked to the customer and deal, sets target dates, and assigns the delivery team.',
+      'Click New Project to turn won deals into active delivery projects and assign the engineering squad.',
     voiceText:
-      'Step 10. Next, the Manager launches a Customer Project linked to the deal and assigns the engineering delivery squad.'
+      'Step 8. Under Customer Projects, initialize new projects from won deals and assign the delivery team.'
   },
   {
-    id: 'emp-projects-milestone',
+    id: 'mgr-projects-milestone',
     screen: 'projects-complete',
     targetId: 'tour-project-progress',
-    role: 'Manager / Delivery Lead',
-    title: '11. Milestone Progress (0% to 100%)',
+    role: 'Sales Manager',
+    title: '9. Post Milestones & Sync to Customers',
     description:
-      'Posting sprint milestones updates the progress bar to 100% COMPLETED and syncs live to the client in the Customer Portal.',
+      'Log sprint milestones from 0% to 100% COMPLETED so clients see real-time progress in their portal.',
     voiceText:
-      'Step 11. As engineering finishes sprints, posting progress updates moves the bar to 100 percent Completed and notifies the customer live.'
+      'Step 9. Post sprint milestone updates to advance completion to 100 percent and keep customers informed live.'
   },
   {
-    id: 'emp-reports-admin',
+    id: 'mgr-reports',
     screen: 'reports-admin',
     targetId: 'tour-export-pdf-btn',
-    role: 'Administrator & Manager',
-    title: '12. PDF Reports & Employee Access',
+    role: 'Sales Manager',
+    title: '10. Team Analytics & PDF Sales Reports',
     description:
-      'Managers and Admins export branded Inzovate PDF sales reports, while Admins also manage employee accounts and password resets.',
+      'Analyze conversion rates, rep performance, and export branded Inzovate PDF sales reports for leadership.',
     voiceText:
-      'Step 12. Finally, Managers and Admins download official PDF sales reports, and Admins control employee accounts and password resets. That completes the end-to-end CRM workflow.'
+      'Step 10. Open Reports and Analytics to review conversion rates and export official PDF sales reports.'
+  }
+];
+
+export const SALES_TUTORIAL_STEPS = [
+  {
+    id: 'sales-login',
+    screen: 'login',
+    targetId: 'tour-login-card',
+    role: 'Sales Executive',
+    title: '1. Sales Executive Portal Login',
+    description:
+      'Sign in with your @inzovate.com sales credentials to access your personal pipeline, leads, and follow-up schedule.',
+    voiceText:
+      'Step 1. Sales Executives sign in here to manage assigned leads, follow-ups, and deal conversions.'
+  },
+  {
+    id: 'sales-dashboard',
+    screen: 'dashboard',
+    targetId: 'tour-dashboard-kpis',
+    role: 'Sales Executive',
+    title: '2. Personal Sales Performance Dashboard',
+    description:
+      'Track your assigned customers, assigned leads, personal won revenue, and upcoming follow-up tasks at a glance.',
+    voiceText:
+      'Step 2. Your dashboard shows your assigned customers, active leads, personal sales won, and pending follow-ups.'
+  },
+  {
+    id: 'sales-customers',
+    screen: 'customers',
+    targetId: 'tour-customers-table',
+    role: 'Sales Executive',
+    title: '3. Manage Your Assigned Customers',
+    description:
+      'View client contact details, company profiles, and add new customer records you bring in.',
+    voiceText:
+      'Step 3. Under Customers, view client contact details and maintain records for the accounts you manage.'
+  },
+  {
+    id: 'sales-leads-create',
+    screen: 'leads-new',
+    targetId: 'tour-leads-inbound',
+    role: 'Sales Executive',
+    title: '4. Capture & Review Assigned Leads',
+    description:
+      'See leads assigned to you by your Sales Manager or add new prospects with estimated deal value and service needs.',
+    voiceText:
+      'Step 4. Under Leads and Enquiries, review leads assigned to you or add new sales opportunities.'
+  },
+  {
+    id: 'sales-leads-qualify',
+    screen: 'leads-qualified',
+    targetId: 'tour-lead-status-badge',
+    role: 'Sales Executive',
+    title: '5. Qualify Lead Status',
+    description:
+      'Click the status badge as you talk with prospects to move leads from NEW to CONTACTED and INTERESTED.',
+    voiceText:
+      'Step 5. Click the lead status badge to update progress from New to Contacted and Interested.'
+  },
+  {
+    id: 'sales-followups',
+    screen: 'followups',
+    targetId: 'tour-followup-complete',
+    role: 'Sales Executive',
+    title: '6. Schedule & Complete Follow-Ups',
+    description:
+      'Schedule discovery calls and demos, check Upcoming or Overdue tabs, and click Mark Done after each call.',
+    voiceText:
+      'Step 6. Use Follow-ups to schedule client calls, check overdue tasks, and mark completed calls done.'
+  },
+  {
+    id: 'sales-leads-convert',
+    screen: 'leads-qualified',
+    targetId: 'tour-lead-convert-btn',
+    role: 'Sales Executive',
+    title: '7. Convert Qualified Lead to Won Deal',
+    description:
+      'Once the client agrees, click Convert to automatically create their Customer profile and log a WON Deal.',
+    voiceText:
+      'Step 7. When a prospect is ready to buy, click Convert to create a Customer account and record a Won Deal.'
+  },
+  {
+    id: 'sales-deals-projects',
+    screen: 'projects-complete',
+    targetId: 'tour-project-progress',
+    role: 'Sales Executive',
+    title: '8. Track Won Deals & Project Progress',
+    description:
+      'View your closed deals under Deals & Sales and stay updated or log milestone notes on active Customer Projects.',
+    voiceText:
+      'Step 8. Track your closed revenue under Deals and Sales, and monitor or update milestones on active Customer Projects.'
   }
 ];
 
@@ -190,3 +408,22 @@ export const CUSTOMER_TUTORIAL_STEPS = [
       'Step 5. Under My Profile, you can keep your contact details current and update your login password anytime.'
   }
 ];
+
+export const TUTORIAL_CONFIG = {
+  admin: {
+    label: 'Admin CRM Tour',
+    steps: ADMIN_TUTORIAL_STEPS
+  },
+  manager: {
+    label: 'Sales Manager Tour',
+    steps: MANAGER_TUTORIAL_STEPS
+  },
+  sales: {
+    label: 'Sales Executive Tour',
+    steps: SALES_TUTORIAL_STEPS
+  },
+  customer: {
+    label: 'Customer Portal Tour',
+    steps: CUSTOMER_TUTORIAL_STEPS
+  }
+};

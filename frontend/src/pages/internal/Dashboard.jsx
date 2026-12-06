@@ -4,6 +4,7 @@ import api from '../../api/axios';
 import { StatCard } from '../../components/StatCard';
 import { StatusBadge } from '../../components/StatusBadge';
 import { TutorialPromptBanner } from '../../components/tutorial/TutorialPromptBanner';
+import { getTutorialRoleType } from '../../data/tutorialSteps';
 import {
   Users,
   Target,
@@ -50,8 +51,8 @@ export const Dashboard = () => {
 
   return (
     <div className="space-y-6 sm:space-y-8">
-      {/* Tutorial Callout Banner */}
-      <TutorialPromptBanner type="employee" />
+      {/* Role-Specific Tutorial Callout Banner */}
+      <TutorialPromptBanner type={getTutorialRoleType(user?.role)} />
 
       {/* Welcome Banner */}
       <div className="bg-gradient-to-r from-indigo-700 via-indigo-600 to-indigo-800 rounded-2xl p-5 sm:p-8 text-white shadow-xl shadow-indigo-600/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">

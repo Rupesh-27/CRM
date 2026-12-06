@@ -1,12 +1,13 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useTutorial } from '../../context/TutorialContext';
-import { EMPLOYEE_TUTORIAL_STEPS, CUSTOMER_TUTORIAL_STEPS } from '../../data/tutorialSteps';
+import { TUTORIAL_CONFIG } from '../../data/tutorialSteps';
 import { MockCRMView } from './MockCRMView';
 import { ChevronLeft, ChevronRight, Volume2, VolumeX, X } from 'lucide-react';
 
 export const TutorialOverlay = () => {
   const { isOpen, tutorialType, closeTutorial } = useTutorial();
-  const steps = tutorialType === 'customer' ? CUSTOMER_TUTORIAL_STEPS : EMPLOYEE_TUTORIAL_STEPS;
+  const tour = TUTORIAL_CONFIG[tutorialType] || TUTORIAL_CONFIG.admin;
+  const steps = tour.steps;
 
   const [stepIndex, setStepIndex] = useState(0);
   const [voiceEnabled, setVoiceEnabled] = useState(true);
@@ -186,7 +187,7 @@ export const TutorialOverlay = () => {
         <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <span className="px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 border border-sky-400/30 text-[11px] font-bold uppercase tracking-wider hidden sm:inline">
-              {tutorialType === 'customer' ? 'Customer Tour' : 'Employee CRM Tour'}
+              {tour.label}
             </span>
             <span className="text-xs sm:text-sm font-semibold text-slate-200 whitespace-nowrap">
               Step {stepIndex + 1} / {steps.length}
@@ -232,7 +233,7 @@ export const TutorialOverlay = () => {
         ref={containerRef}
         className="h-full w-full pt-14 overflow-y-auto overflow-x-hidden pointer-events-none select-none bg-slate-50"
       >
-        <MockCRMView screen={currentStep.screen} />
+        <MockCRMView screen={currentStep.screen} tutorialType={tutorialType} />
       </div>
 
       {/* Hard Click-Blocking Shield over Mock Area */}

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTutorial } from '../context/TutorialContext';
+import { getTutorialRoleType } from '../data/tutorialSteps';
 import { ChangePasswordModal } from './ChangePasswordModal';
 import { LogOut, Menu, X, Mail, Shield, LayoutDashboard, ChevronDown, KeyRound, PlayCircle } from 'lucide-react';
 
@@ -73,8 +74,8 @@ export const Navbar = ({ onToggleSidebar, isSidebarOpen }) => {
         {/* Quick Tutorial Trigger */}
         <button
           type="button"
-          onClick={() => openTutorial('employee')}
-          title="Watch App Tutorial"
+          onClick={() => openTutorial(getTutorialRoleType(user?.role))}
+          title="Watch Role Tutorial"
           className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-semibold transition"
         >
           <PlayCircle className="w-4 h-4 text-sky-600" />
@@ -141,7 +142,7 @@ export const Navbar = ({ onToggleSidebar, isSidebarOpen }) => {
                   type="button"
                   onClick={() => {
                     setProfileOpen(false);
-                    openTutorial('employee');
+                    openTutorial(getTutorialRoleType(user?.role));
                   }}
                   role="menuitem"
                   className="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-sky-700 hover:bg-sky-50 transition text-left"
